@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardar Servicio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <!-- Tu CSS personalizado si es necesario -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- SCRIPTS MOVIDOS AQUÍ para asegurar que estén definidos antes de usarlos -->
+    <!-- Ajusta la ruta a tu layout.js si es necesario -->
+    <script src="../js/layout.js"></script>
+    <script src="../js/guardarServicio.js"></script>
+    <!-- El script de Bootstrap puede quedarse al final del body si lo prefiere, pero el suyo estaba bien aquí -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+    <!-- 1. Placeholder para la barra de navegación -->
+    <div id="header-placeholder"></div>
+
+    <!-- 2. Contenido Principal: Formulario de Servicio -->
+    <main class="container my-3">
+
+        <!-- CONTENEDOR DE ENCABEZADO Y BOTONES (FLEXBOX) -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 id="titulo-form-servicio" class="text-primary mb-0">Registrar Servicio</h2>
+            
+            <!-- Botones de Acción movidos aquí -->
+            <div class="d-flex gap-2">
+                <button id="btnGuardarServicio" form="servicioForm" type="submit" class="btn btn-primary btn-sm">Guardar Servicio</button>
+                <a href="servicios.html" class="btn btn-secondary btn-sm">Cancelar</a>
+            </div>
+        </div>
+
+        <form id="servicioForm" onsubmit="event.preventDefault(); guardarServicio();">
+            
+            <!-- Campo oculto para el ID del Servicio (para modo edición) -->
+            <input type="hidden" id="idServicio">
+
+            <!-- Sección de Detalles del Servicio -->
+            <fieldset class="mb-3 p-2 border rounded shadow-sm">
+                <legend class="fw-bold fs-5">Datos del Servicio</legend>
+                <div class="row g-2"> 
+                    <div class="col-md-6">
+                        <label for="nombreServicio" class="form-label mb-1">Nombre del Servicio</label>
+                        <input type="text" class="form-control form-control-sm" id="nombreServicio" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="precioServicio" class="form-label mb-1">Precio (S/.)</label>
+                        <input type="number" step="0.01" class="form-control form-control-sm" id="precioServicio" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="descripcionServicio" class="form-label mb-1">Descripción</label>
+                        <!-- Se usa rows="2" para reducir la altura del textarea -->
+                        <textarea class="form-control form-control-sm" id="descripcionServicio" rows="2"></textarea>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Sección de Búsqueda de Empleado -->
+            <fieldset class="mb-3 p-2 border rounded bg-light shadow-sm">
+                <legend class="fw-bold fs-5">Asignar Empleado</legend>
+                <!-- Se reduce el margen inferior del input-group a mb-1 -->
+                <div class="input-group mb-1">
+                    <input type="text" id="busquedaEmpleado" class="form-control form-control-sm" placeholder="Buscar Empleado por Nombre o DNI...">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="buscarEntidad('empleado')">Buscar</button>
+                </div>
+                <!-- Se reduce el tamaño visible a size="2" para compactar -->
+                <select id="resultadoEmpleado" class="form-select form-select-sm mb-1" size="2" aria-label="Resultados de Empleado"></select>
+                <button class="btn btn-success btn-sm" type="button" onclick="seleccionarEntidad('empleado')">Asignar Empleado Seleccionado</button>
+                
+                <!-- Campo oculto para ID de Empleado y texto de confirmación -->
+                <input type="hidden" id="idEmpleadoAsignado">
+                <div id="empleadoSeleccionado" class="mt-1 text-success fw-bold"></div>
+            </fieldset>
+
+            <!-- Sección de Búsqueda de Cliente -->
+            <fieldset class="mb-3 p-2 border rounded bg-light shadow-sm">
+                <legend class="fw-bold fs-5">Asignar Cliente</legend>
+                <!-- Se reduce el margen inferior del input-group a mb-1 -->
+                <div class="input-group mb-1">
+                    <input type="text" id="busquedaCliente" class="form-control form-control-sm" placeholder="Buscar Cliente por Nombre o DNI/Código...">
+                    <button class="btn btn-outline-secondary btn-sm" type="button" onclick="buscarEntidad('cliente')">Buscar</button>
+                </div>
+                <!-- Se reduce el tamaño visible a size="2" para compactar -->
+                <select id="resultadoCliente" class="form-select form-select-sm mb-1" size="2" aria-label="Resultados de Cliente"></select>
+                <button class="btn btn-success btn-sm" type="button" onclick="seleccionarEntidad('cliente')">Asignar Cliente Seleccionado</button>
+
+                <!-- Campo oculto para ID de Cliente y texto de confirmación -->
+                <input type="hidden" id="idClienteAsignado">
+                <div id="clienteSeleccionado" class="mt-1 text-success fw-bold"></div>
+            </fieldset>
+
+            <!-- El contenedor original de botones se ha vaciado y eliminado para mover los botones arriba. -->
+        </form>
+    </main>
+
+    <!-- 3. Placeholder para el pie de página -->
+    <div id="footer-placeholder"></div>
+
+</body>
+</html>

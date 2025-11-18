@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Clientes</title>
+    
+    <!-- Carga Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+          rel="stylesheet" 
+          crossorigin="anonymous">
+    <!-- Estilos personalizados (asumidos) -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        /* Estilos CSS para el Modal de Diálogo (Opcional, pero necesario si style.css no lo tiene) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none; /* Inicialmente oculto */
+            justify-content: center;
+            align-items: center;
+            z-index: 2000; /* Asegura que esté por encima de todo, incluido Bootstrap */
+        }
+        .modal-content-custom {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            transform: translateY(-50px);
+            transition: transform 0.3s ease-out;
+        }
+    </style>
+</head>
+
+<body onload="loadLayout(); listarClientes();"> 
+    <!-- loadLayout() debe estar definida en tu js/layout.js -->
+    <div id="header-placeholder"></div>
+
+    <main class="container mt-4 flex-grow-1">
+        <h2 class="mb-4">Lista de Clientes</h2>
+        
+        <!-- Botón para ir al formulario de registro (guardarCliente.html) -->
+        <button class="btn btn-primary mb-3" onclick="window.location.href='guardarCliente.html'">
+            Registrar Nuevo Cliente
+        </button>
+
+        <!-- Campo de Búsqueda -->
+        <div class="input-group mb-3">
+            <!-- NOTA: He agregado un 'debounce' simple para evitar spam a la API mientras se escribe -->
+            <input type="text" id="busqueda" class="form-control" placeholder="Buscar por ID o Nombre..." onkeyup="buscarClienteDebounced()">
+            <button class="btn btn-outline-secondary" type="button" onclick="buscarCliente()">Buscar</button>
+        </div>
+            
+        <!-- Tabla de Clientes -->
+        <div class="table-responsive">
+            <table class="table table-striped table-hover shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>DNI</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <!-- Aquí se inyectarán las filas con JavaScript -->
+                <tbody id="clientes-body">
+                    <tr><td colspan="7" class="text-center text-muted">Cargando clientes...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+    
+    <div id="footer-placeholder"></div>
+
+    <!-- Modal de Diálogo Personalizado (Reemplazo de alert/confirm) -->
+    <!-- Estructura mínima que el JS (cliente_api_jaxrs.js) necesita para funcionar -->
+    <div id="custom-dialog" class="modal-overlay">
+        <div class="modal-content-custom">
+            <h3 id="dialog-title" class="text-primary fs-5 mb-3">Notificación</h3>
+            <p id="dialog-message" class="mb-4 text-secondary"></p>
+            <div id="dialog-actions" class="d-flex justify-content-end gap-2">
+                <!-- Botones: Se inyectan dinámicamente por el JS -->
+            </div>
+        </div>
+    </div>
+    <!-- FIN Modal de Diálogo Personalizado -->
+
+    <!-- Scripts de la aplicación -->
+    <script src="../js/layout.js"></script> 
+    <script src="../js/clientes-api.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+            crossorigin="anonymous"></script>
+
+    <script>
+        let searchTimeout;
+        function buscarClienteDebounced() {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => {
+                buscarCliente();
+            }, 300); 
+        }
+    </script>
+</body>
+</html>

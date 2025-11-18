@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.1">
+
+    <persistence-unit name="tallerPU" transaction-type="RESOURCE_LOCAL">
+        <!--Provider correcto para EclipseLink -->
+        <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+		
+		<class>com.taller.citas.model.Empleado</class>
+		<class>com.taller.citas.model.Cliente</class>
+		<class>com.taller.citas.model.Servicio</class>
+		
+        <!-- Tus entidades se detectan automáticamente si están en el mismo proyecto -->
+
+        <properties>
+            <!-- Conexión a MySQL -->
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/taller_citas?serverTimezone=UTC"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value="mysql"/>
+
+            <!-- configuración propia de EclipseLink -->
+            <property name="eclipselink.ddl-generation" value="create-or-extend-tables"/>
+            <property name="eclipselink.ddl-generation.output-mode" value="database"/>
+            <property name="eclipselink.logging.level" value="FINE"/>
+            <property name="eclipselink.logging.parameters" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>

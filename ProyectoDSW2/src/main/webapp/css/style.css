@@ -1,0 +1,18 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* altura mínima = alto de la pantalla */
+}
+
+main {
+  flex: 1; /* ocupa todo el espacio disponible antes del footer */
+}
+
+footer {
+  margin-top: auto; /* empuja el footer al fondo */
+}
